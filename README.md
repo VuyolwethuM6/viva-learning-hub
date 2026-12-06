@@ -1,97 +1,221 @@
 # Viva Tutorials
 
-Current portal layout and testing: [portal interface guide](docs/portal-interface.md) (no new SQL for the interface update).
+Viva Tutorials is a South African tutoring and learning-support service based in Mfuleni, Cape Town. We support Grade 8–12 learners through in-person tutoring in the local area and online learning across South Africa.
 
-React/TypeScript website for Viva Tutorials, with Vercel API routes for enrollment, enquiries and paid PDF delivery. Documentation reviewed on 27 October 2026.
+This repository contains the Viva Tutorials website and its integrated academic and business-management platform. The platform supports the delivery and administration of tutoring services. It is part of Viva Tutorials, not a separate product or business.
 
-## Development documentation
+- Website: [vivatutorials.co.za](https://vivatutorials.co.za)
+- Email: [info@vivatutorials.co.za](mailto:info@vivatutorials.co.za)
+- WhatsApp: [+27 73 391 3206](https://wa.me/27733913206)
+- Location: Mfuleni, Cape Town, South Africa
 
-- [System Health and Settings setup](docs/system-health-and-settings.md): real checks, owner controls, closure dates, staff permissions and audited verification history. Requires `docs/system-setup.sql` after academic setup.
+## What Viva Tutorials offers
 
-- [Academic workflow setup and testing](docs/academic-workflow.md): assigned work, diagnostics, submissions, marking/review/publication, timed assessments, calculated progress and frozen report PDFs.
-- [Connected portal upgrade and testing](docs/connected-portals.md): student access, day-specific timetable, tutor planning/material release and mobile fixes.
-- [Teaching setup and testing](docs/teaching-test-guide.md): classes/sessions, private materials, tutor email-link access and parent attendance.
+- **One-to-one tutoring:** Individual academic support shaped around each learner's goals and areas for improvement.
+- **Group learning:** Small-group classes and collaborative study.
+- **Online and in-person sessions:** Local in-person support and online tutoring for learners elsewhere in South Africa.
+- **Examination preparation:** Revision, practice questions, past papers and examination strategies.
+- **Learning resources:** Supplementary notes, guides, practice questions and selected PDF materials.
 
-- [Parent portal setup and testing](docs/parent-portal.md): simple email-link sign-in, guardian access, real learner/finance data and private documents.
-
-- [Accounting setup and complete testing](docs/accounting-test-guide.md): combined migration, receipts/credits, expenses, reconciliation, reports, lifecycle controls and scheduled work.
-- [Admin workflow and tuition policies](docs/admin-workflow.md): account authorization, migrations, payment rules and end-to-end testing.
-- [Development and architecture](docs/development.md): installation, runtime commands, repository map and checks.
-- [Implementation status and next work](docs/implementation-status.md): current behavior, verification evidence, gaps and proposed priorities.
-- [Service setup and verification](docs/supabase-setup.md): environment requirements, Supabase drift and controlled integration checks.
-
-The current milestone includes embedded PostgreSQL-function tests, mocked API/UI checks and a Chromium workflow through the actual admin API and embedded database with synthetic Auth/Storage. Live Supabase/Resend integration remains unverified. See the development guide for verification details. Email claims, admin/tuition definitions, strict document finalization and monthly invoice numbering are included in the migrations and fresh schema; no live SQL was executed by this coding task.
-
-Viva Tutorials is a South African tutoring and learning-support service for Grade 8-12 learners. Based in Mfuleni, Cape Town, we offer in-person support locally and online learning for students across South Africa.
-
-Our mission is to make high-quality, accessible STEM education more personal: helping learners understand their subjects, strengthen study skills, and grow in confidence. Viva Tutorials was founded by Vuyolwethu Mabhuleka.
-
-## Our Services
-
-- **One-to-one tutoring:** Individual sessions shaped around a learner's goals, pace, and areas for improvement.
-- **Group learning:** Small-group classes, collaborative study, and workshops on selected subjects and study skills.
-- **Online and in-person sessions:** Live online lessons and in-person tutoring options in the Cape Town area.
-- **Exam preparation:** Revision support using practice questions, past papers, mock exams, and exam strategies.
-- **Learning resources:** Study notes, guides, video lessons, practice questions, and selected PDF materials.
-
-Session formats, subjects, and tutor availability can vary. Contact Viva Tutorials to discuss the right option for a learner.
+Session formats, subjects and tutor availability depend on the programme and staffing.
 
 ## Subjects
 
-Support is available for Grade 8-12 learners in:
+Academic support is offered for Grade 8–12 learners in:
 
-- Mathematics and Mathematical Literacy
+- Mathematics
+- Mathematical Literacy
 - Physical Sciences
 - Life Sciences
 - Accounting
 - Geography
 - Information Technology
 
-Subject and grade availability may vary by tutor and learning format.
+Availability varies by grade, tutor and learning format.
 
-## Tuition pricing and billing
+## Tuition pricing
 
-The enrollment form and pricing page use these monthly subject-based fees:
+The current monthly subject-based fees are:
 
-| Grade group    | One subject | Two subjects | Three subjects |
-| -------------- | ----------: | -----------: | -------------: |
-| Grades 8–9     |        R350 |         R600 |    Not offered |
-| Grades 10–12   |        R500 |         R800 |         R1,100 |
-| Matric Rewrite |        R550 |         R900 |         R1,200 |
+| Learner group | One subject | Two subjects | Three subjects |
+| --- | ---: | ---: | ---: |
+| Grades 8–9 | R350 | R600 | Not offered |
+| Grades 10–12 | R500 | R800 | R1,100 |
+| Matric Rewrite | R550 | R900 | R1,200 |
 
-First-month tuition is prorated using the learner's grade programme: Grades 8–11 include Monday–Saturday; Grade 12 includes Sunday feedback as well; Matric Rewrite counts all five weekdays. Configured closures are excluded. First payment is required before activation. Continuing invoices are issued on the 25th, due on the 1st, with unpaid-balance reminders from the 3rd. Teaching and routine billing stop in December/January. Scheduled billing and message dispatch are available but start disabled; EFT/cash receipt is still verified manually.
+The enrollment and billing workflows apply programme-specific proration, payment and invoice rules. See [Admin workflow and tuition policies](docs/admin-workflow.md) before changing these rules.
 
-See [admin workflow and test setup](docs/admin-workflow.md) for the agreed policies, database migrations, admin account authorization and verification checklist. The branded, responsive `/admin` workspace provides application review, private report previews, invoice/receipt PDFs, verified manual payment recording, activation and readable audit history. Applications and activated Students have separate lists. Notifications separates waiting emails from completed history and supports audited cancellation while preserving financial and receipt records. Invoice/receipt emails retain the legacy branding and attach the corresponding PDF. New invoice numbers use the tuition month: November's first invoice is `VT-20261101`, even when issued in October. Finance now includes an immutable double-entry ledger, family credits, refunds and corrections, expenses, bank/cash reconciliation, financial reports, learner lifecycle controls and optional scheduled billing/dispatch. The parent portal now provides family access to real learner and financial records; tutor and student portals now share real class/session/material/attendance records. Online tuition collection remains future work.
+## The Viva Tutorials platform
+
+The platform brings key tutoring operations into one connected system. The repository includes:
+
+- **Public website and enrolment:** Learner applications, document uploads and application receipts.
+- **Administration:** Application review, learner records, account controls and operational oversight.
+- **Student portal:** Timetables, sessions, learning materials, assigned work, submissions, feedback and academic progress.
+- **Parent portal:** Linked learner access, attendance, academic information and family financial records.
+- **Tutor portal:** Classes, sessions, attendance, teaching materials, assigned work and marking workflows.
+- **Academic workflows:** Assessments, submissions, marking, review, publication and report generation.
+- **Finance workflows:** Tuition invoices, payment records, receipts, family credits, expenses, reconciliation and reports.
+- **Study Materials store:** Searchable resource catalogue and a separate PayFast-supported PDF purchase and delivery workflow.
+- **System oversight:** Health checks, configuration and audited administrative controls.
+
+The feature list describes code and workflows present in the repository. It does not mean every integration is enabled or that the deployed service has passed live operational acceptance.
+
+## Technology
+
+The current application uses:
+
+- React 18 and TypeScript
+- Vite
+- Tailwind CSS and shadcn/ui
+- React Router
+- Vercel Node-style API routes
+- Supabase Auth, PostgreSQL and Storage
+- Resend for email
+- PayFast for separate study-material purchases
+- Vitest and PGlite for automated tests
+
+The platform uses role-specific access and server-side authorization. Learner documents and teaching materials use private storage workflows. Do not expose service credentials in browser code or commit secrets to the repository.
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/` | Website, portals, shared components and client-side logic |
+| `api/` | Server-side API routes and supporting services |
+| `supabase/schema.sql` | Fresh database schema |
+| `supabase/migrations/` | Ordered database migrations |
+| `docs/` | Setup, architecture, workflow and acceptance documentation |
+| `public/` | Public website assets and materials |
+| `private/` | Private assets used by server-side workflows |
+| `scripts/` | Development and documentation generation utilities |
+
+## Getting started
+
+### Requirements
+
+Use the Node.js and npm versions documented in [Development and architecture](docs/development.md). The validated environment recorded in that guide was Node 24.19.0 and npm 11.9.0. These are observed versions, not enforced version pins.
+
+### Install dependencies
+
+```bash
+npm ci
+```
+
+### Run the frontend
+
+```bash
+npm run dev -- --host 127.0.0.1 --strictPort
+```
+
+The Vite development server serves the frontend. It does not host the Vercel API routes or Vercel rewrites.
+
+### Run the integrated application
+
+```bash
+npx vercel dev
+```
+
+Server-side workflows require the appropriate environment variables, project configuration and database setup. Follow the relevant setup guides before testing authenticated or data-backed features. Do not overwrite an existing `.env.local` file or expose server credentials through `VITE_` variables.
+
+## Quality checks
+
+Run the checks below before submitting application changes:
+
+```bash
+npm test
+npm run lint
+npx --no-install tsc -p tsconfig.app.json --noEmit
+npx --no-install tsc -p tsconfig.node.json --noEmit
+npm run build
+```
+
+Read [Development and architecture](docs/development.md) for the purpose and limitations of each check. Local tests use synthetic data and mocked provider boundaries where documented. They do not prove live Supabase, Resend, PayFast, banking or production deployment behavior.
+
+## Documentation
+
+Start with the guide relevant to the work being performed.
+
+### Application and architecture
+
+- [Portal interface guide](docs/portal-interface.md): portal destinations, learner and parent experiences, navigation and interface acceptance checks.
+- [Development and architecture](docs/development.md): stack, repository map, local setup, runtime commands and verification boundaries.
+- [Implementation status and next work](docs/implementation-status.md): implemented areas, local verification evidence, known gaps and proposed priorities.
+- [Platform audit](docs/platform-audit-2026-10-28.md): historical audit findings and recommendations.
+
+### Academic and teaching workflows
+
+- [Academic workflow](docs/academic-workflow.md): assignments, diagnostics, submissions, marking, review, publication, progress and report PDFs.
+- [Connected portals](docs/connected-portals.md): student access, timetable, tutor planning, materials and portal integration.
+- [Teaching test guide](docs/teaching-test-guide.md): classes, sessions, attendance, tutor access and teaching materials.
+- [Parent portal](docs/parent-portal.md): guardian access, learner records, finance information and private documents.
+
+### Administration and finance
+
+- [Admin workflow](docs/admin-workflow.md): account authorization, enrolment decisions, tuition policies, migrations and end-to-end checks.
+- [Accounting test guide](docs/accounting-test-guide.md): receipts, credits, expenses, reconciliation, reports and scheduled work.
+- [Accounting design](docs/accounting-design.md): financial workflow design and controls.
+- [System Health and Settings](docs/system-health-and-settings.md): health checks, owner controls, closure dates, permissions and audit history.
+- [High-priority recovery guide](docs/high-priority-recovery.md): recovery controls and required SQL update.
+
+### Setup and database
+
+- [Supabase setup](docs/supabase-setup.md): environment requirements, database drift and controlled integration checks.
+- [Academic setup SQL](docs/academic-setup.sql)
+- [Teaching setup SQL](docs/teaching-setup.sql)
+- [System setup SQL](docs/system-setup.sql)
+- [Accounting setup SQL](docs/accounting-setup.sql)
+
+### Recruitment module
+
+The repository also contains a recruitment workflow module and its supporting technical documentation. Its implementation and operational readiness have separate acceptance requirements.
+
+- [Recruitment architecture](docs/recruitment/architecture.md)
+- [Recruitment implementation report](docs/recruitment/implementation-report.md)
+- [Recruitment production installation guide](docs/recruitment/production-installation/README.md)
 
 ## Study Materials
 
-The Study Materials library has text search (including topics/keywords) and filters for free/paid, grade, subject and exam sitting. The current catalogue contains six Grade 12 Mathematics PDFs: four free and two paid, priced R299 and R399. The implemented PayFast notification handler validates payment before attempting PDF delivery by email; live delivery was not verified in this review. This purchase flow is separate from tutoring enrollment payments. Parents or guardians should handle enquiries and purchases for learners under 18.
+The Study Materials catalogue supports search and filters for grade, subject, exam sitting and free or paid resources. The documented catalogue contains six Grade 12 Mathematics PDFs, four free and two paid. The paid resources are listed at R299 and R399.
 
-## Where We Teach
+The PayFast notification handler validates payment before attempting PDF delivery by email. Live payment and delivery behavior still requires deployment verification. This resource purchase flow is separate from tutoring enrolment and tuition payments. A parent or guardian should manage enquiries and purchases for learners under 18.
 
-Viva Tutorials is based in Mfuleni, Cape Town. In-person options are available in the Cape Town area; online tutoring can support learners elsewhere in South Africa. Contact us to confirm the location and format for a particular session.
+## Enrolment and support
 
-## Getting Started
-
-- [Enroll with Viva Tutorials](https://vivatutorials.co.za/enroll)
+- [Enrol with Viva Tutorials](https://vivatutorials.co.za/enroll)
 - [Book a session](https://calendar.app.google/k1hbyKuD97U5g1Vf7)
-- [Browse study materials](https://vivatutorials.co.za/study-materials)
+- [Browse Study Materials](https://vivatutorials.co.za/study-materials)
+- [Contact via WhatsApp](https://wa.me/27733913206)
 
-Use the green WhatsApp buttons to ask about tutoring, resources or enrollment at +27 73 391 3206. The Contact page and its form API have been removed; old `/contact` links redirect to WhatsApp. The separate subject-resource request API remains available.
+The former Contact page and its form API have been removed. Existing `/contact` links redirect to WhatsApp. The separate subject-resource request API remains in the application.
 
-## Analytics setup
+## Analytics
 
-The site loads Google Analytics automatically when a measurement ID is configured. Set it in your local environment or deployment:
+Google Analytics loads when `VITE_GA_MEASUREMENT_ID` is configured. Set the variable in the local environment or deployment configuration. Use `.env.example` for variable names and preserve existing local environment settings.
 
-- Create or update the Git-ignored `.env.local` without overwriting existing settings; use `.env.example` for variable names and omit unused placeholders
-- Set `VITE_GA_MEASUREMENT_ID` to your GA4 measurement ID, for example `G-XXXXXXXXXX`
+The application tracks page views, external link clicks, phone and email clicks, and resource downloads. Contact-form submission tracking is no longer applicable because the Contact form was removed. Review the site's privacy disclosures and analytics behavior before enabling tracking. Browser privacy tools and blocking extensions affect measurement.
 
-The app tracks page views, external link clicks, phone/email clicks, resource downloads, and successful contact-form submissions. Initialization is controlled by the configured measurement ID; no application consent/preferences gate is implemented. Browser blocking may affect delivery. Review the analytics behavior and privacy disclosures before enabling it.
+## Project status and deployment boundary
 
-## Contact Viva Tutorials
+The repository contains substantial application functionality and automated local verification. The documentation distinguishes implemented code, locally verified behavior and production acceptance. In particular:
 
-- Phone: [+27 73 391 3206](tel:+27733913206)
-- Email: [info@vivatutorials.co.za](mailto:info@vivatutorials.co.za)
-- Website: [vivatutorials.co.za](https://vivatutorials.co.za)
+- Local database tests use embedded PostgreSQL and synthetic data.
+- API and UI tests mock external services where stated.
+- Browser checks described in the documentation use isolated test environments, not a physical device or the live production database.
+- Live Supabase migrations, authentication, email delivery, PayFast settlement and production configuration require separate verification.
+- Scheduled billing and message dispatch are disabled until explicitly configured.
 
-High-priority audit remediation: [setup and acceptance guide](docs/high-priority-recovery.md). Apply its complete SQL update before using the new billing/PDF recovery controls.
+Do not treat a passing local test suite as proof of production readiness. Follow the acceptance checklist for the relevant workflow before enabling it for real learners or families.
+
+## Contributing and change safety
+
+Before changing a workflow:
+
+1. Read its setup and acceptance guide.
+2. Check the implementation-status document for known gaps.
+3. Preserve role boundaries, private document access and server-side authorization.
+4. Update relevant tests and documentation with the code.
+5. Run the quality checks above.
+6. Record any live integration or deployment checks that remain outstanding.
+
+Avoid unrelated redesigns or changes to the existing Viva Tutorials visual identity when working on backend, documentation or workflow tasks.
