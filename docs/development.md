@@ -34,7 +34,7 @@ React 18, TypeScript, Vite 5, Tailwind/shadcn, React Router and Vitest; Vercel N
 
 ## Install and run
 
-Use the existing isolated checkout `/workspace/viva-learning-hub`; do not create a worktree unless requested. Validated runtime: Node 24.19.0/npm 11.9.0 (observed, not pinned). npm uses the committed package lock. Bun's legacy lock is retained; npm is the supported tested workflow. PGlite is a pinned development dependency for PostgreSQL-function tests; it is not an application database.
+For a fresh checkout after the repository rename, use `/workspace/viva-tutorials-platform`. If you already have an existing checkout, keep using it and update its remote URL after the GitHub repository rename. Do not create a worktree unless requested. Validated runtime: Node 24.19.0/npm 11.9.0 (observed, not pinned). npm uses the committed package lock. Bun's legacy lock is retained; npm is the supported tested workflow. PGlite is a pinned development dependency for PostgreSQL-function tests; it is not an application database.
 
 ```bash
 npm ci
